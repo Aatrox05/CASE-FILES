@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0a0a0a;
+  --surface: #121212;
+  --surface-secondary: #1a1a1a;
+  --border: #2a2a2a;
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0a0;
+  --text-muted: #606060;
+  --accent-gold: #f3c06b;
+  --accent-gold-hover: #f9d390;
+  --danger: #9f2222;
+  --success: #226622;
+  --warning: #b07000;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Inter', 'IBM Plex Mono', 'Roboto Mono', system-ui, sans-serif;
+  background-color: var(--background);
+  color: var(--text-primary);
+  overflow: hidden;
+}
+
+/* CRT Scanline Effect */
+.crt-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0) 50%,
+    rgba(0, 0, 0, 0.05) 50%,
+    rgba(0, 0, 0, 0.05)
+  );
+  background-size: 100% 4px;
+  opacity: 0.15;
+}
+
+/* Blinking cursor animation */
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Scanline texture for panels */
+.scanline-texture {
+  position: relative;
+}
+.scanline-texture::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.1),
+    rgba(0, 0, 0, 0.1) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+  opacity: 0.3;
+}
+
+/* Classification stamp */
+.stamp-classified {
+  position: absolute;
+  color: rgba(150, 0, 0, 0.3);
+  font-weight: bold;
+  font-size: 4rem;
+  text-transform: uppercase;
+  transform: rotate(-15deg);
+  letter-spacing: 0.2em;
+  border: 4px solid rgba(150, 0, 0, 0.3);
+  padding: 0.5rem 2rem;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Corner decoration for buttons/panels */
+.corner-decoration {
+  position: relative;
+}
+.corner-decoration::before,
+.corner-decoration::after,
+.corner-decoration .corner-1,
+.corner-decoration .corner-2 {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-color: var(--accent-gold);
+  border-style: solid;
+}
+.corner-decoration::before {
+  top: 0;
+  left: 0;
+  border-width: 2px 0 0 2px;
+}
+.corner-decoration::after {
+  top: 0;
+  right: 0;
+  border-width: 2px 2px 0 0;
+}
+.corner-decoration .corner-1 {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 2px 2px;
+}
+.corner-decoration .corner-2 {
+  bottom: 0;
+  right: 0;
+  border-width: 0 2px 2px 0;
+}
