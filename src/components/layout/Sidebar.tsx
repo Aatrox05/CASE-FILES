@@ -20,13 +20,19 @@ export default function Sidebar() {
   const pathname = usePathname();
 
   const navItems = [
+    { name: 'Briefing', path: '/briefing', icon: FileText },
     { name: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
-    { name: 'Evidence Board', path: '/board', icon: Briefcase },
-    { name: 'Suspects', path: '/suspects', icon: Users },
-    { name: 'Witnesses', path: '/suspects', icon: Users },
     { name: 'Crime Scene', path: '/crime-scene', icon: MapPin },
+    { name: 'Evidence', path: '/evidence', icon: FileText },
+    { name: 'Evidence Board', path: '/board', icon: Briefcase },
     { name: 'Timeline', path: '/timeline', icon: Clock },
+    { name: 'Suspects', path: '/suspects', icon: Users },
+    { name: 'Witnesses', path: '/witnesses', icon: Users },
+    { name: 'Forensics', path: '/forensics', icon: FileText },
+    { name: 'Digital Evidence', path: '/digital', icon: FileText },
+    { name: 'Financial Evidence', path: '/financial', icon: FileText },
     { name: 'Notebook', path: '/notebook', icon: Notebook },
+    { name: 'Submit Report', path: '/submit', icon: FileText },
   ];
 
   return (

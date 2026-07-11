@@ -1,21 +1,22 @@
 'use client';
 
 import { useGameStore } from '@/store/gameStore';
-import { ALL_EVIDENCE } from '@/data/evidence';
-import { SUSPECTS } from '@/data/suspects';
+import { useCaseData } from '@/store/useCaseData';
 import { EASTER_EGGS } from '@/data/config';
 import { FileText, Terminal, ShieldAlert, User, MapPin, Clock } from 'lucide-react';
 import Link from 'next/link';
 
 export default function Dashboard() {
-  const { viewedEvidence, unlockedEvidence } = useGameStore();
+  const { getCurrentCaseState } = useGameStore();
+  const { viewedEvidence } = getCurrentCaseState();
+  const { caseData, evidence } = useCaseData();
 
-  const totalEvidence = ALL_EVIDENCE.length;
+  const totalEvidence = evidence.length;
   const viewedCount = viewedEvidence.length;
-  const progressPercentage = Math.round((viewedCount / totalEvidence) * 100);
+  const progressPercentage = Math.round((viewedCount / Math.max(1, totalEvidence)) * 100);
 
   // Get recently viewed evidence
-  const recentActivity = ALL_EVIDENCE
+  const recentActivity = evidence
     .filter(e => viewedEvidence.includes(e.id))
     .slice(-5)
     .reverse();
@@ -32,7 +33,7 @@ export default function Dashboard() {
           className="text-5xl font-black tracking-tight m-0"
           style={{ fontFamily: 'Space Grotesk, sans-serif' }}
         >
-          CASE 001: <span style={{ color: '#f3c06b' }}>THE MANHATTAN CIPHER</span>
+          CASE {caseData.number}: <span style={{ color: '#f3c06b' }}>{caseData.title}</span>
         </h1>
         <div className="mt-2 flex items-center gap-4">
           <span className="text-sm font-mono" style={{ color: '#606060' }}>
@@ -108,15 +109,15 @@ export default function Dashboard() {
                 <div className="grid grid-cols-2 gap-y-3 gap-x-4">
                   <div>
                     <div className="text-xs uppercase tracking-wider" style={{ color: '#606060' }}>Full Name</div>
-                    <div className="font-bold mt-1">REDACTED, THOMAS</div>
+                    <div className="font-bold mt-1">{caseData.victimData.name.toUpperCase()}</div>
                   </div>
                   <div>
-                    <div className="text-xs uppercase tracking-wider" style={{ color: '#606060' }}>Age/DOB</div>
-                    <div className="font-bold mt-1">34 // 1990-05-12</div>
+                    <div className="text-xs uppercase tracking-wider" style={{ color: '#606060' }}>Age</div>
+                    <div className="font-bold mt-1">{caseData.victimData.age}</div>
                   </div>
                   <div>
                     <div className="text-xs uppercase tracking-wider" style={{ color: '#606060' }}>Occupation</div>
-                    <div className="font-bold mt-1">CYBER-SECURITY ARCHITECT</div>
+                    <div className="font-bold mt-1">{caseData.victimData.occupation.toUpperCase()}</div>
                   </div>
                   <div>
                     <div className="text-xs uppercase tracking-wider" style={{ color: '#606060' }}>Threat Level</div>
@@ -125,7 +126,7 @@ export default function Dashboard() {
                 </div>
                 <div className="mt-4 pt-4 border-t" style={{ borderColor: '#2a2a2a' }}>
                   <div className="text-xs leading-relaxed" style={{ color: '#a0a0a0' }}>
-                    PSYCHOLOGICAL ANALYSIS: Subject exhibited high levels of anxiety prior to disappearance. Encrypted logs suggest a breach in the corporate firewall. No known history of substance abuse. Last seen departing from central transit hub at 22:00 hours.
+                    {caseData.victimData.background}
                   </div>
                 </div>
               </div>

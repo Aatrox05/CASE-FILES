@@ -1,17 +1,18 @@
 'use client';
 
 import { useState } from 'react';
-import { SUSPECTS } from '@/data/suspects';
+import { useCaseData } from '@/store/useCaseData';
 import { FileText, Eye, ShieldAlert, User } from 'lucide-react';
 
 export default function SuspectsPage() {
   const [activeTab, setActiveTab] = useState<'all' | 'suspects' | 'witnesses' | 'poi'>('all');
 
-  const suspectsData = SUSPECTS;
+  const { suspects, caseData } = useCaseData();
+  const suspectsData = suspects;
 
   return (
     <div className="flex flex-col" style={{ padding: '2rem' }}>
-      
+
       {/* Top Section */}
       <div className="mb-6 relative">
         <div className="stamp-classified" style={{ top: '10px', right: '40px', fontSize: '3rem' }}>
@@ -19,7 +20,7 @@ export default function SuspectsPage() {
         </div>
         <div className="flex items-center justify-between">
           <div>
-            <h1 
+            <h1
               className="text-4xl font-black tracking-tight m-0"
               style={{ fontFamily: 'Space Grotesk, sans-serif' }}
             >
@@ -27,7 +28,7 @@ export default function SuspectsPage() {
             </h1>
             <div className="mt-2 flex items-center gap-4">
               <span className="text-xs font-mono" style={{ color: '#606060' }}>
-                CASE ID: 299-AX
+                CASE ID: {caseData.number}
               </span>
               <span className="text-xs font-mono" style={{ color: '#606060' }}>
                 •
@@ -48,7 +49,7 @@ export default function SuspectsPage() {
             {['ALL ENTITIES', 'PRIMARY SUSPECTS', 'MATERIAL WITNESSES', 'POI'].map((tab) => (
               <button
                 key={tab}
-                onClick={() => {}}
+                onClick={() => { }}
                 style={{
                   padding: '0.5rem 1rem',
                   fontSize: '0.75rem',
@@ -72,7 +73,7 @@ export default function SuspectsPage() {
       {/* Suspects Grid */}
       <div className="flex flex-col gap-4">
         {suspectsData.map((suspect) => (
-          <div 
+          <div
             key={suspect.id}
             className="p-4 flex items-start gap-6"
             style={{ backgroundColor: '#121212', border: '1px solid #2a2a2a' }}
@@ -80,26 +81,26 @@ export default function SuspectsPage() {
             {/* Photo */}
             <div className="w-32 h-40 flex-shrink-0">
               {suspect.photo ? (
-                <img 
-                  src={suspect.photo} 
-                  alt={suspect.name} 
+                <img
+                  src={suspect.photo}
+                  alt={suspect.name}
                   className="w-full h-full object-cover"
                   style={{ filter: 'grayscale(40%)' }}
                 />
               ) : (
-                <div 
+                <div
                   className="w-full h-full flex items-center justify-center"
                   style={{ backgroundColor: '#1a1a1a', border: '1px solid #2a2a2a' }}
                 >
                   <User size={32} style={{ color: '#606060' }} />
                 </div>
               )}
-              <div 
+              <div
                 className="text-center mt-1"
-                style={{ 
-                  fontSize: '0.7rem', 
-                  fontWeight: 'bold', 
-                  textTransform: 'uppercase', 
+                style={{
+                  fontSize: '0.7rem',
+                  fontWeight: 'bold',
+                  textTransform: 'uppercase',
                   letterSpacing: '0.05em',
                   color: '#606060',
                   padding: '0.2rem',
@@ -115,13 +116,13 @@ export default function SuspectsPage() {
             <div className="flex-1">
               <div className="flex items-start justify-between">
                 <div>
-                  <h3 
+                  <h3
                     className="text-2xl font-bold m-0"
                     style={{ fontFamily: 'Space Grotesk, sans-serif' }}
                   >
                     {suspect.name.toUpperCase()}
                   </h3>
-                  <div 
+                  <div
                     className="mt-1 text-sm"
                     style={{ color: '#a0a0a0' }}
                   >
@@ -130,13 +131,13 @@ export default function SuspectsPage() {
                 </div>
                 <div className="flex items-center gap-4">
                   <div className="text-right">
-                    <div 
+                    <div
                       className="text-sm font-bold"
                       style={{ color: suspect.suspicionLevel === 'high' ? '#9f2222' : suspect.suspicionLevel === 'medium' ? '#f3c06b' : '#606060' }}
                     >
                       SUSPICION: {suspect.suspicionLevel.toUpperCase()}
                     </div>
-                    <div 
+                    <div
                       className="text-xs font-mono mt-1"
                       style={{ color: '#606060' }}
                     >
@@ -187,9 +188,9 @@ export default function SuspectsPage() {
                 </div>
                 <div>
                   <div className="flex items-center justify-end gap-2">
-                    <div 
+                    <div
                       className="px-2 py-1 text-xs font-bold uppercase"
-                      style={{ 
+                      style={{
                         backgroundColor: suspect.isCoConspirator ? 'rgba(243, 192, 107, 0.2)' : 'rgba(96, 96, 96, 0.2)',
                         color: suspect.isCoConspirator ? '#f3c06b' : '#606060',
                         border: `1px solid ${suspect.isCoConspirator ? '#f3c06b' : '#606060'}`
@@ -225,7 +226,7 @@ export default function SuspectsPage() {
       </div>
 
       {/* Footer Bar */}
-      <div 
+      <div
         className="mt-8 flex items-center justify-between px-6 py-3"
         style={{ backgroundColor: '#121212', border: '1px solid #2a2a2a' }}
       >

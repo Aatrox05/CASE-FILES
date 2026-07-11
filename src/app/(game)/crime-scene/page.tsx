@@ -15,16 +15,15 @@ import {
   Camera, 
   Link2 
 } from 'lucide-react';
+import { useCaseData } from '@/store/useCaseData';
 
 export default function CrimeScenePage() {
   const [selectedMarker, setSelectedMarker] = useState('A-1');
   const [zoom, setZoom] = useState(1);
 
-  const markers = [
-    { id: 'A-1', label: 'SPENT SHELL CASING', x: 25, y: 30, color: '#f3c06b' },
-    { id: 'B-4', label: 'HAIR SAMPLE', x: 70, y: 60, color: '#f3c06b' },
-    { id: 'C-2', label: 'BROKEN GLASS', x: 45, y: 45, color: '#606060' }
-  ];
+  const { caseData } = useCaseData();
+  const crimeScene = caseData.crimeScene;
+  const markers = crimeScene.markers;
 
   return (
     <div className="flex flex-col h-full">
@@ -49,13 +48,10 @@ export default function CrimeScenePage() {
                 LOCATION COORDS
               </div>
               <div className="font-mono text-sm" style={{ color: '#a0a0a0' }}>
-                34.0522° N,
+                {crimeScene.coordinates}
               </div>
               <div className="font-mono text-sm" style={{ color: '#a0a0a0' }}>
-                118.2437° W
-              </div>
-              <div className="font-mono text-sm" style={{ color: '#a0a0a0' }}>
-                ZONE 4: INDUSTRIAL DISTRICT
+                {crimeScene.location}
               </div>
             </div>
 
@@ -65,10 +61,7 @@ export default function CrimeScenePage() {
                 TIMESTAMP
               </div>
               <div className="font-mono text-sm" style={{ color: '#a0a0a0' }}>
-                23 OCT 2023 -
-              </div>
-              <div className="font-mono text-sm" style={{ color: '#a0a0a0' }}>
-                02:44 AM
+                {crimeScene.timestamp}
               </div>
             </div>
 
@@ -78,10 +71,7 @@ export default function CrimeScenePage() {
                 WEATHER CONDITIONS
               </div>
               <div className="font-mono text-sm" style={{ color: '#a0a0a0' }}>
-                14°C / 57°F
-              </div>
-              <div className="font-mono text-sm" style={{ color: '#a0a0a0' }}>
-                LIGHT RAIN / FOG
+                {crimeScene.weather}
               </div>
             </div>
 
@@ -284,15 +274,11 @@ export default function CrimeScenePage() {
             className="text-xs font-bold uppercase tracking-widest mb-4"
             style={{ color: '#a0a0a0', fontFamily: 'IBM Plex Mono, monospace' }}
           >
-            RECOVERED ITEMS: QTY: 12
+            RECOVERED ITEMS: QTY: {markers.length}
           </h3>
 
           <div className="space-y-3">
-            {[
-              { id: 'A-1', label: 'SPENT SHELL CASING', sub: 'Caliber: 9mm, Manufacturer: UNKNOWN...', urgent: false },
-              { id: 'A-2', label: 'LACERATED FABRIC', sub: 'Dark blue synthetic fiber. Matching sus...', urgent: false },
-              { id: 'B-4', label: 'BIOLOGICAL SAMPLE', sub: 'Hair fragment. Root intact. Immediate sequencing...', urgent: true }
-            ].map(item => (
+            {markers.map(item => (
               <div 
                 key={item.id}
                 onClick={() => setSelectedMarker(item.id)}
@@ -326,7 +312,7 @@ export default function CrimeScenePage() {
                   className="text-xs"
                   style={{ color: '#a0a0a0' }}
                 >
-                  {item.sub}
+                  {item.description}
                 </p>
                 <div className="flex gap-2 mt-3">
                   <button 

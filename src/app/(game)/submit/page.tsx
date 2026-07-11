@@ -2,15 +2,16 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { SOLUTION } from '@/data/solution';
-import { ALL_EVIDENCE } from '@/data/evidence';
+import { useCaseData } from '@/store/useCaseData';
 import { useGameStore } from '@/store/gameStore';
 import { ShieldAlert, AlertTriangle, FileText } from 'lucide-react';
 import Link from 'next/link';
 
 export default function SubmitReportPage() {
   const router = useRouter();
-  const { viewedEvidence, completeGame } = useGameStore();
+  const { getCurrentCaseState, completeCase, currentCaseNumber } = useGameStore();
+  const { viewedEvidence } = getCurrentCaseState();
+  const { solution: SOLUTION, caseData } = useCaseData();
   
   const [killer, setKiller] = useState('');
   const [timeline, setTimeline] = useState('');
@@ -114,12 +115,12 @@ export default function SubmitReportPage() {
       }
 
       // If all checks pass
-      completeGame();
+      completeCase(currentCaseNumber);
       router.push('/ending');
     }, 2000);
   };
 
-  const availableEvidence = ALL_EVIDENCE.filter(e => viewedEvidence.includes(e.id));
+
 
   return (
     <div className="flex flex-col" style={{ padding: '2rem' }}>
@@ -148,7 +149,7 @@ export default function SubmitReportPage() {
           </div>
         </div>
         <p className="mt-4 text-sm" style={{ color: '#a0a0a0' }}>
-          Submit all findings for the murder of Councilman Vane. Ensure the suspect, weapon, and motive align with logged digital evidence. Discrepancies will result in administrative reprimand.
+          Submit all findings for {caseData.title}. Ensure the suspect, weapon, and motive align with logged digital evidence. Discrepancies will result in administrative reprimand.
         </p>
       </div>
 
@@ -409,7 +410,7 @@ export default function SubmitReportPage() {
 
           {error && (
             <div 
-              className="p-4 flex items-start gap-3 mt-4"
+              className="p-4 flex flex-col gap-3 mt-4"
               style={{ 
                 backgroundColor: 'rgba(159, 34, 34, 0.1)', 
                 border: '1px solid #9f2222',
@@ -418,10 +419,15 @@ export default function SubmitReportPage() {
                 fontSize: '0.875rem'
               }}
             >
-              <AlertTriangle className="shrink-0" />
-              <div>
-                <strong>SUBMISSION REJECTED</strong><br />
-                {error}
+              <div className="flex items-start gap-3">
+                <AlertTriangle className="shrink-0" />
+                <div>
+                  <strong>SUBMISSION REJECTED</strong><br />
+                  {error}
+                </div>
+              </div>
+              <div className="flex justify-center mt-2">
+                <img src="/assets/images/wrong.jpg" alt="Wrong Answer" className="max-w-xs border border-[#9f2222]" />
               </div>
             </div>
           )}

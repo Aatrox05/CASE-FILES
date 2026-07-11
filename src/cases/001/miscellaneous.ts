@@ -1,5 +1,5 @@
 import { EvidenceItem } from '@/types';
-import { EASTER_EGGS } from '../config';
+import { EASTER_EGGS } from '@/data/config';
 
 /**
  * Miscellaneous Evidence (MISC-001 through MISC-008)

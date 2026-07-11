@@ -1,5 +1,5 @@
 import { EvidenceItem } from '@/types';
-import { EASTER_EGGS } from '../config';
+import { EASTER_EGGS } from '@/data/config';
 
 /**
  * Phone & Digital Evidence (DIG-001 through DIG-012)

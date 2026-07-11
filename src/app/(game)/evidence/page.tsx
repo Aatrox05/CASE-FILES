@@ -2,12 +2,14 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { ALL_EVIDENCE } from '@/data/evidence';
+import { useCaseData } from '@/store/useCaseData';
 import { useGameStore } from '@/store/gameStore';
 import { Lock, FileText, Image as ImageIcon, FileSearch } from 'lucide-react';
 
 export default function EvidencePage() {
-  const { viewedEvidence, unlockedEvidence } = useGameStore();
+  const { getCurrentCaseState } = useGameStore();
+  const { viewedEvidence, unlockedEvidence } = getCurrentCaseState();
+  const { evidence } = useCaseData();
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
 
@@ -32,8 +34,8 @@ export default function EvidencePage() {
   };
 
   const filteredEvidence = activeCategory === 'all' 
-    ? ALL_EVIDENCE 
-    : ALL_EVIDENCE.filter(e => e.category === activeCategory);
+    ? evidence 
+    : evidence.filter(e => e.category === activeCategory);
 
   return (
     <div className="flex flex-col h-full">
@@ -221,7 +223,7 @@ export default function EvidencePage() {
         </div>
         <div className="flex items-center gap-2">
           <span style={{ fontSize: '0.75rem', color: '#606060', fontFamily: 'IBM Plex Mono, monospace' }}>
-            TOTAL EVIDENCE: {ALL_EVIDENCE.length}
+            TOTAL EVIDENCE: {evidence.length}
           </span>
         </div>
       </div>

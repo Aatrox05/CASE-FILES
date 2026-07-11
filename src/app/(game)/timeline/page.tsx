@@ -2,12 +2,13 @@
 
 import { useState } from 'react';
 import { FileText, ShieldAlert, AlertTriangle, MapPin } from 'lucide-react';
-import { TIMELINE } from '@/data/timeline';
+import { useCaseData } from '@/store/useCaseData';
 
 export default function TimelinePage() {
   const [currentView, setCurrentView] = useState('CURRENT VIEW');
 
-  const timelineEvents = TIMELINE;
+  const { timeline, caseData } = useCaseData();
+  const timelineEvents = timeline;
 
   return (
     <div className="flex flex-col" style={{ padding: '2rem' }}>
@@ -27,7 +28,7 @@ export default function TimelinePage() {
             </h1>
             <div className="mt-2 flex items-center gap-4">
               <span className="text-xs font-mono" style={{ color: '#606060' }}>
-                SUB_DIRECTORY: /CASE_001/EVENT_CHRONOLOGY
+                SUB_DIRECTORY: /CASE_{caseData.number}/EVENT_CHRONOLOGY
               </span>
             </div>
           </div>

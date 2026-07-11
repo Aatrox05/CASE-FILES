@@ -9,7 +9,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 export default function LoginPage() {
   const router = useRouter();
-  const { hasSeenIntro, setHasSeenIntro, resetGame } = useGameStore();
+  const { hasSeenIntro, setHasSeenIntro } = useGameStore();
   
   // States: 'intro-1', 'intro-2', 'booting', 'login'
   const [phase, setPhase] = useState<'intro-1' | 'intro-2' | 'booting' | 'login'>(
@@ -69,8 +69,7 @@ export default function LoginPage() {
   const handleBeginInvestigation = () => {
     setAuthenticating(true);
     setTimeout(() => {
-      resetGame();
-      router.push('/dashboard');
+      router.push('/archive');
     }, 1000);
   };
 

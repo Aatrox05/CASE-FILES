@@ -2,6 +2,78 @@
  * CASE FILES — TypeScript Type Definitions
  */
 
+/* ─── Case Types ─── */
+
+export type CaseStatus = 'available' | 'locked' | 'completed';
+export type CaseCategory = 'financial-crime' | 'investigative-journalism' | 'medical-mystery' | 'cyber-crime' | 'cold-case' | 'conspiracy';
+
+export interface CaseBriefing {
+  evidenceCount: number;
+  suspectCount: number;
+  crimeSceneCount: number;
+}
+
+export interface CaseEnding {
+  /** Title shown on the ending screen (e.g., "WARRANT ISSUED FOR...") */
+  headline: string;
+  /** The congratulatory letter body */
+  letter: string;
+  /** Who signs the letter */
+  signedBy: string;
+  /** Their title */
+  signerTitle: string;
+}
+
+export interface Case {
+  id: string;
+  number: string; // "001", "002", etc.
+  title: string;
+  victim: string;
+  category: CaseCategory;
+  difficulty: number; // 1-5
+  estimatedTime: number; // in minutes
+  status: CaseStatus;
+  completion: number; // 0-100%
+  synopsis: string;
+  objectives: string[];
+  unlocks?: string; // which case number this unlocks
+
+  // All case-specific data
+  story: string;
+  victimData: any;
+  suspects: Suspect[];
+  witnesses: Witness[];
+  timeline: TimelineEvent[];
+  evidence: EvidenceItem[];
+  solution: CaseSolution;
+  briefing: CaseBriefing;
+  ending: CaseEnding;
+
+  // Crime scene data
+  crimeScene: CrimeSceneData;
+}
+
+/* ─── Crime Scene Types ─── */
+
+export interface CrimeSceneMarker {
+  id: string;
+  label: string;
+  description: string;
+  x: number;
+  y: number;
+  color: string;
+  urgent?: boolean;
+}
+
+export interface CrimeSceneData {
+  location: string;
+  coordinates: string;
+  timestamp: string;
+  weather: string;
+  description: string;
+  markers: CrimeSceneMarker[];
+}
+
 /* ─── Evidence Types ─── */
 
 export type EvidenceCategory =
@@ -128,29 +200,64 @@ export interface BoardPin {
   notes?: string;
 }
 
-export interface GameState {
-  viewedEvidence: string[]; // Array of evidence IDs
-  unlockedEvidence: string[]; // Array of evidence IDs the player has decrypted
-  bookmarks: string[]; // Array of evidence IDs bookmarked
+/** Per-case saved state */
+export interface CaseState {
+  viewedEvidence: string[];
+  unlockedEvidence: string[];
+  bookmarks: string[];
   notebookContent: string;
+  boardPins: BoardPin[];
+}
+
+/** Per-case progress tracking */
+export interface CaseProgress {
+  completed: boolean;
+  completedAt?: number;
+  completion: number; // 0-100
+  // New fields for case stats
+  timePlayed?: number; // in ms
+  evidenceReviewed?: number;
+  notebookEntries?: number;
+  accuracy?: number;
+  caseRank?: string;
+}
+
+export interface GameState {
+  // Multi-case state
+  currentCaseNumber: string;
+  unlockedCases: string[];
+  caseStates: Record<string, CaseState>;
+  caseProgress: Record<string, CaseProgress>;
+
+  // Global state
   isGameComplete: boolean;
   hasSeenIntro: boolean;
-  boardPins: BoardPin[];
-  
-  // Actions
+
+  // Actions — case management
+  setCurrentCase: (caseNumber: string) => void;
+  completeCase: (caseNumber: string) => void;
+
+  // Actions — per-case (operate on current case)
   markEvidenceViewed: (id: string) => void;
   unlockEvidence: (id: string) => void;
   addBookmark: (id: string) => void;
   removeBookmark: (id: string) => void;
   updateNotebook: (content: string) => void;
-  completeGame: () => void;
-  setHasSeenIntro: (val: boolean) => void;
-  resetGame: () => void;
-  
-  // Board Actions
+
+  // Board Actions (per-case)
   addPin: (pin: Omit<BoardPin, 'id'>) => void;
   removePin: (id: string) => void;
   updatePinPosition: (id: string, x: number, y: number) => void;
+
+  // Global actions
+  completeGame: () => void;
+  setHasSeenIntro: (val: boolean) => void;
+  resetGame: () => void;
+
+  // Selectors
+  getCurrentCaseState: () => CaseState;
+  isCaseUnlocked: (caseNumber: string) => boolean;
+  isCaseCompleted: (caseNumber: string) => boolean;
 }
 
 /* ─── Evidence Board Types ─── */

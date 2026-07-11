@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import { getEvidenceById } from '@/data/evidence';
+import { useCaseData } from '@/store/useCaseData';
 import { useGameStore } from '@/store/gameStore';
 import { ArrowLeft, Bookmark, BookmarkCheck, AlertCircle, Lock } from 'lucide-react';
 import Link from 'next/link';
@@ -12,8 +12,10 @@ export default function EvidenceViewer() {
   const router = useRouter();
   const id = typeof params.id === 'string' ? params.id : '';
   
-  const evidence = getEvidenceById(id);
-  const { viewedEvidence, unlockedEvidence, markEvidenceViewed, bookmarks, addBookmark, removeBookmark } = useGameStore();
+  const { evidence: allEvidence } = useCaseData();
+  const evidence = allEvidence.find(e => e.id === id);
+  const { markEvidenceViewed, addBookmark, removeBookmark, getCurrentCaseState } = useGameStore();
+  const { viewedEvidence, unlockedEvidence, bookmarks } = getCurrentCaseState();
   
   const [loading, setLoading] = useState(true);
   
